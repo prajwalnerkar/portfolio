@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- =============== STEP 1: PAGE BASICS & SEO =============== -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prajwal Nerkar — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Prajwal Nerkar — Data Analyst, Digital Marketing, Business Analyst, WordPress Developer, IT Support, and Smart Contract Builder."
+    />
+    <meta name="author" content="Prajwal Nerkar" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.ico" />
+
+    <style>
+      /* =============== STEP 2: DESIGN SYSTEM (CSS VARIABLES) =============== */
+      :root {
+        --bg: #0b1020;
+        --panel: #121835;
+        --text: #e6ebff;
+        --muted: #a9b1d6;
+        --brand: linear-gradient(135deg, #7c3aed, #22c1c3);
+        --accent: #7c3aed;
+        --card: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      .light {
+        --bg: #f7f9fc;
+        --panel: #ffffff;
+        --text: #0c1222;
+        --muted: #5b6277;
+        --brand: linear-gradient(135deg, #7c3aed, #3b82f6);
+        --accent: #6d28d9;
+        --card: rgba(10, 20, 40, 0.04);
+        --border: rgba(6, 12, 24, 0.08);
+        --shadow: 0 10px 30px rgba(10, 10, 10, 0.1);
+      }
+
+      /* =============== Global Reset & Base =============== */
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      body { background: var(--bg); color: var(--text); line-height: 1.65; }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      .container { width: min(1150px, 92%); margin: 0 auto; }
+
+      /* =============== Header (Desktop + Mobile Drawer) =============== */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        backdrop-filter: saturate(180%) blur(14px);
+        background: color-mix(in oklab, var(--panel) 60%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; }
+      .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; letter-spacing: 0.3px; }
+      .brand-badge { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--brand); box-shadow: var(--shadow); }
+      .brand-badge span { font-weight: 900; color: white; }
+
+      /* Desktop links */
+      .nav-links { display: flex; gap: 1.1rem; align-items: center; }
+      .nav-links a { opacity: 0.9; font-weight: 600; padding: 0.4rem 0.7rem; border-radius: 10px; }
+      .nav-links a:hover { background: var(--card); }
+
+      .theme-toggle, .menu-toggle {
+        border: 1px solid var(--border); background: var(--panel); color: var(--text);
+        border-radius: 12px; padding: 0.45rem 0.7rem; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; box-shadow: var(--shadow);
+      }
+      .menu-toggle { display: none; }
+
+      /* Mobile drawer */
+      .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 60; }
+      .drawer-backdrop.open { display: block; }
+      .drawer { position: absolute; right: 0; top: 0; height: 100%; width: 280px; background: var(--panel); border-left: 1px solid var(--border); box-shadow: var(--shadow); transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; padding: 1rem; gap: .6rem; }
+      .drawer.open { transform: translateX(0); }
+      .drawer .close { align-self: flex-end; }
+      .drawer a { padding: 0.7rem 0.8rem; border-radius: 10px; font-weight: 700; background: var(--card); }
+      .drawer a:active { transform: translateY(1px); }
+
+      /* Hide desktop links on small screens */
+      @media (max-width: 880px) { .nav-links { display: none; } .menu-toggle { display: inline-flex; } }
+
+      /* =============== Hero =============== */
+      .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center; padding: 4rem 0 2.5rem; }
+      .hero h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.15; margin: 0 0 0.7rem; }
+      .hero .roles { font-weight: 700; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+      .hero p { color: var(--muted); margin: 0.9rem 0 1.3rem; }
+      .cta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+      .btn { border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 0.7rem 1rem; border-radius: 12px; font-weight: 700; box-shadow: var(--shadow); }
+      .btn.primary { background: var(--brand); border: none; color: white; }
+      .btn:hover { transform: translateY(-1px); transition: 0.18s ease; }
+      .socials { display: flex; gap: 0.7rem; margin-top: 0.8rem; }
+      .socials a { border: 1px solid var(--border); padding: 0.4rem 0.6rem; border-radius: 10px; opacity: 0.9; }
+      .headshot { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow); }
+      @media (max-width: 980px) { .hero { grid-template-columns: 1fr; } }
+
+      /* =============== Section base =============== */
+      section { padding: 3rem 0; }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+      .section-head h2 { margin: 0; font-size: clamp(1.4rem, 2.5vw, 2rem); }
+      .muted { color: var(--muted); }
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: var(--shadow); }
+
+      /* =============== About & Skills =============== */
+      .about { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .badge { padding: 0.45rem 0.65rem; border-radius: 999px; font-weight: 700; background: color-mix(in oklab, var(--panel) 80%, transparent); border: 1px solid var(--border); }
+      @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+
+      /* =============== Filters, Search =============== */
+      .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+      .chip { border: 1px solid var(--border); background: var(--panel); padding: 0.45rem 0.7rem; border-radius: 999px; cursor: pointer; font-weight: 700; }
+      .chip.active { background: var(--brand); color: #fff; border: none; }
+      .search { min-width: 220px; border: 1px solid var(--border); background: var(--panel); padding: 0.6rem 0.8rem; border-radius: 10px; color: var(--text); }
+
+      /* =============== Projects Grid =============== */
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+      .project { display: grid; gap: 0.7rem; }
+      .thumb { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background:
+        radial-gradient(60% 80% at 60% 20%, rgba(124, 58, 237, 0.45), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0)); }
+      .project h3 { margin: 0; font-size: 1.05rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .tag { font-size: 0.8rem; padding: 0.25rem 0.5rem; border-radius: 999px; background: color-mix(in oklab, var(--panel) 80%, transparent); border: 1px solid var(--border); }
+      .project .actions { display: flex; gap: 0.5rem; }
+
+      /* =============== Timeline =============== */
+      .timeline { display: grid; gap: 0.8rem; }
+      .item { display: grid; grid-template-columns: 1fr 4fr; gap: 1rem; align-items: start; }
+      .item .left { color: var(--muted); font-weight: 700; }
+      .item .right h4 { margin: 0 0 0.2rem; }
+      @media (max-width: 800px) { .item { grid-template-columns: 1fr; } }
+
+      /* =============== Modal =============== */
+      .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 70; }
+      .modal { width: min(860px, 95%); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); max-height: 86vh; overflow: auto; }
+      .modal header { position: sticky; top: 0; background: var(--panel); padding: 0.8rem 1rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+      .modal .content { padding: 1rem; }
+
+      /* =============== Footer =============== */
+      footer { padding: 2rem 0 3rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <!-- =============== STEP 3: NAVIGATION (Desktop + Mobile Drawer) =============== -->
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-badge"><span>PN</span></div>
+          <div>
+            <div style="font-size: 0.95rem; opacity: 0.85; font-weight: 800">Prajwal Nerkar</div>
+            <div class="muted" style="font-size: 0.85rem">Data analysis • Digital Marketing • IT Support</div>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div style="display: flex; gap: 0.5rem; align-items: center">
+          <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
+          <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="drawer">☰ Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile drawer markup -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true">
+      <aside id="drawer" class="drawer" role="dialog" aria-label="Mobile navigation">
+        <button class="theme-toggle close" id="drawerClose">✕</button>
+        <a href="#home" class="drawer-link">Home</a>
+        <a href="#about" class="drawer-link">About</a>
+        <a href="#skills" class="drawer-link">Skills</a>
+        <a href="#projects" class="drawer-link">Projects</a>
+        <a href="#experience" class="drawer-link">Experience</a>
+        <a href="#contact" class="drawer-link">Contact</a>
+      </aside>
+    </div>
+
+    <main>
+      <!-- =============== STEP 4: HERO =============== -->
+      <section id="home" class="container hero">
+        <div>
+          <h1>Hi, I'm Prajwal 👋<br /><span class="roles" id="roleRotator">Data Analyst</span></h1>
+          <p>
+            Computer Engineering graduate specializing in data‑driven decision‑making and strategic growth. I deliver actionable data insights,
+            comprehensive business analysis, and impactful digital marketing strategies that drive measurable results.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="#contact">Contact Me</a>
+            <a class="btn" href="Prajwal Nerkar Data Analyst .pdf" download>Download CV</a>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/prajwalnerkar" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/prajwal-nerkar-b29516230/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="mailto:prajwalnerkar0@gmail.com">Email</a>
+            <a href="tel:+917350687280">+91 7350687280</a>
+          </div>
+        </div>
+        <div class="headshot">
+          <!-- Replace with your image path -->
+          <img src="./profile photo.jpg" alt="Portrait of Prajwal Nerkar" />
+        </div>
+      </section>
+
+      <!-- =============== STEP 5: ABOUT =============== -->
+      <section id="about" class="container">
+        <div class="section-head"><h2>About Me</h2></div>
+        <div class="about">
+          <div class="card">
+            <p>
+              I’m a results‑driven problem‑solver passionate about leveraging data and strategy to drive business growth. With expertise in data analysis,
+              business analysis, digital marketing, and IT support, I transform insights into measurable outcomes and revenue‑focused solutions.
+            </p>
+            <p class="muted">Highlights: Winner at X‑PLORE 24 (Projects Presentation 2024). Certifications in Data Analytics and Python crash course.</p>
+            <div class="badges" aria-label="Core roles">
+              <span class="badge">Data Analyst</span>
+              <span class="badge">Business Analyst</span>
+              <span class="badge">Digital Marketing</span>
+              <span class="badge">WordPress</span>
+              <span class="badge">IT Support</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0">Quick Facts</h3>
+            <ul>
+              <li><strong>Data Analyst:</strong> SQL, MySQL, PostgreSQL, Power BI, data visualization, dashboards, exploratory analysis, Excel/Google Sheets, Python (Pandas), reporting & insights.</li>
+              <li><strong>Business Analyst:</strong> Requirement gathering, process mapping, stakeholder communication, use case documentation, data‑driven decision‑making, gap analysis, workflow optimization.</li>
+              <li><strong>Digital Marketing:</strong> SEO/SEM, Google Analytics, content strategy, social media marketing, A/B testing, performance tracking, campaign optimization.</li>
+              <li><strong>WordPress Developer:</strong> Theme customization, WooCommerce, responsive design, performance optimization, security hardening, plugin integration.</li>
+              <li><strong>IT Support:</strong> Helpdesk operations, Linux, troubleshooting hardware/software, documentation, asset management, system maintenance.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== STEP 6: SKILLS =============== -->
+      <section id="skills" class="container">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <span class="muted">Click a chip to filter projects below.</span>
+        </div>
+        <div class="card">
+          <div class="badges" style="margin-bottom: 0.8rem">
+            <span class="badge">Python</span>
+            <span class="badge">SQL</span>
+            <span class="badge">Power BI</span>
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">MySQL</span>
+            <span class="badge">Excel</span>
+            <span class="badge">Data Cleaning</span>
+            <span class="badge">Exploratory Data Analysis</span>
+            <span class="badge">Visualization & Dashboarding</span>
+            <span class="badge">Business Analysis</span>
+            <span class="badge">Web Scraping</span>
+            <span class="badge">Git</span>
+            <span class="badge">GitHub</span>
+            <span class="badge">WordPress</span>
+            <span class="badge">WooCommerce</span>
+            <span class="badge">Computer Networks</span>
+            <span class="badge">Linux</span>
+            <span class="badge">SEO</span>
+            <span class="badge">Meta Ads</span>
+            <span class="badge">SEM</span>
+            <span class="badge">IT Support</span>
+          </div>
+
+          <!-- Filter chips map to role keys used in PROJECTS data -->
+          <div class="filters" id="filters" aria-label="Project Filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="data-analyst">Data Analyst</button>
+            <button class="chip" data-filter="digital-marketing">Digital Marketing</button>
+            <button class="chip" data-filter="business-analyst">Business Analyst</button>
+            <button class="chip" data-filter="wordpress">WordPress</button>
+            <button class="chip" data-filter="it-support">IT Support</button>
+            <input class="search" id="search" type="search" placeholder="Search projects..." aria-label="Search projects" />
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== STEP 7: PROJECTS =============== -->
+      <section id="projects" class="container">
+        <div class="section-head">
+          <h2>Highlighted Projects</h2>
+          <span class="muted">Filter by role or search by keyword.</span>
+        </div>
+        <div id="projectGrid" class="grid"></div>
+      </section>
+
+      <!-- =============== STEP 8: EXPERIENCE =============== -->
+      <section id="experience" class="container">
+        <div class="section-head"><h2>Experience & Achievements</h2></div>
+        <div class="card timeline" id="timeline"></div>
+      </section>
+
+      <!-- =============== STEP 9: CONTACT =============== -->
+      <section id="contact" class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <span class="muted">Let's build something great.</span>
+        </div>
+        <div class="about">
+          <div class="card">
+            <h3 style="margin-top: 0">Get in touch</h3>
+            <p>
+              Email: <a href="mailto:prajwalnerkar0@gmail.com">prajwalnerkar0@gmail.com</a><br />
+              Location: Nagpur, Maharashtra, India
+            </p>
+            <form id="contactForm" class="card" style="background: transparent; box-shadow: none">
+              <label>Name<br /><input required name="name" style="width: 100%; margin: 0.4rem 0 1rem" class="search" placeholder="Your name" /></label>
+              <label>Email<br /><input required type="email" name="email" style="width: 100%; margin: 0.4rem 0 1rem" class="search" placeholder="you@example.com" /></label>
+              <label>Message<br /><textarea required name="message" rows="4" style="width: 100%; margin: 0.4rem 0 1rem" class="search" placeholder="How can I help?"></textarea></label>
+              <button class="btn primary" type="submit">Send Message</button>
+            </form>
+            <small class="muted">I usually reply within 24 hours.</small>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0">Availability</h3>
+            <p class="muted">Open to full‑time roles and freelance projects in:</p>
+            <ul>
+              <li>Data analysis</li>
+              <li>Business analysis</li>
+              <li>Database Development</li>
+              <li>Python Development</li>
+              <li>Digital marketing & SEO/SEM</li>
+              <li>WordPress development</li>
+              <li>IT/Desktop Support</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© <span id="year"></span> Build BY : Prajwal Nerkar</div>
+    </footer>
+
+    <!-- =============== STEP 10: PROJECT MODAL =============== -->
+    <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal" role="document">
+        <header>
+          <strong id="modalTitle">Project</strong>
+          <div style="display: flex; gap: 0.5rem; align-items: center">
+            <a id="modalLive" class="btn" target="_blank" rel="noreferrer">Live</a>
+            <a id="modalCode" class="btn" target="_blank" rel="noreferrer">Code</a>
+            <button id="modalClose" class="theme-toggle">✕</button>
+          </div>
+        </header>
+        <div class="content" id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- =============== STEP 11: INTERACTIVITY (JavaScript) =============== -->
+    <script>
+      // ---------- Utility: Persisted theme ----------
+      const html = document.documentElement;
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light") html.classList.add("light");
+
+      // ---------- Role Rotator (hero) ----------
+      const roles = [
+        "Data Analyst",
+        "WordPress Developer",
+        "Business Analyst",
+        "Digital Marketing Strategist",
+        "IT Support Specialist",
+      ];
+      let roleIndex = 0;
+      const roleEl = document.getElementById("roleRotator");
+      setInterval(() => { roleIndex = (roleIndex + 1) % roles.length; roleEl.textContent = roles[roleIndex]; }, 2200);
+
+      // ---------- Project Data ----------
+      const PROJECTS = [
+        {
+          title: "Store Sales Analysis (2022) — Excel Dashboard",
+          roles: ["data-analyst"],
+          img: "",
+          summary: "Analyzed 2022 sales using Excel dashboards to uncover monthly trends, customer demographics, order statuses, top states, and channel performance.",
+          details: `
+            • Built an interactive Excel dashboard with Pivot Tables, slicers, and dynamic charts.<br>
+            • Tracked monthly sales/revenue trends and seasonality; identified peak months.<br>
+            • Segmented customers by demographics (age, gender, region) to spot high-value cohorts.<br>
+            • Assessed order status mix (delivered, returned, canceled) to reduce leakage.<br>
+            • Ranked top-performing states and evaluated sales channels (e.g., Marketplace vs. D2C).<br>
+            • Defined KPIs (Revenue, AOV, Orders) and highlighted underperforming areas.<br>
+            • Delivered recommendations for targeted campaigns and channel optimization to drive growth.
+          `,
+          live: "#",
+          code: "https://github.com/prajwalnerkar/Sales-Analysis",
+        },
+        {
+          title: "Super Store Sales Dashboard (Power BI)",
+          roles: ["data-analyst", "business-analyst"],
+          img: "",
+          summary: "Interactive Power BI dashboard analyzing Super Store sales across segments, categories, shipping modes, and regions to drive business decisions.",
+          details: `
+            • Interactive dashboard with filters, slicers, and drill‑through.<br>
+            • KPIs for profit, revenue, and orders with DAX measures.<br>
+            • Insights for inventory, shipping optimization, and marketing strategies.
+          `,
+          live: "#",
+          code: "https://github.com/prajwalnerkar/Super-Store-Sales-Dashboard-PowerBi",
+        },
+        {
+          title: "Retail Sales Data Analysis (SQL)",
+          roles: ["data-analyst", "business-analyst"],
+          img: "",
+          summary: "SQL project demonstrating data exploration, cleaning, and analysis on a retail sales dataset to answer key business questions.",
+          details: `
+            • Designed a normalized schema; cleaned and loaded raw sales data.<br>
+            • EDA with JOINs, CTEs, window functions, and subqueries.<br>
+            • Answered questions: top products, revenue trends, customer cohorts.<br>
+            • Built aggregated views for dashboards and reports.
+          `,
+          live: "#",
+          code: "https://github.com/prajwalnerkar/Retail-Sales-Analysis-SQL-",
+        },
+        {
+          title: "Diwali Sales Analysis (Python)",
+          roles: ["data-analyst", "business-analyst"],
+          img: "",
+          summary: "Python (Pandas, Matplotlib, Seaborn) analysis of Diwali sales to uncover customer behavior, product trends, and regional insights.",
+          details: `
+            • Cleaned and preprocessed data in Pandas.<br>
+            • Demographic segmentation (age, gender, state).<br>
+            • Visualized trends by category/region to guide festive strategy.
+          `,
+          live: "#",
+          code: "https://github.com/prajwalnerkar/festival-sales-analysis-using-python",
+        },
+        {
+          title: "Automated IT Troubleshooting Tool",
+          roles: ["it-support", "backend"],
+          img: "",
+          summary: "Python tool to automate common IT troubleshooting tasks, system diagnostics, and log analysis for faster issue resolution.",
+          details: `
+            • CLI & GUI (Tkinter) modules; automated system/network checks.<br>
+            • Log parsing and error pattern detection (regex & Pandas).<br>
+            • Remote troubleshooting via SSH; Excel/CSV reporting.
+          `,
+          live: "#",
+          code: "https://github.com/",
+        },
+        {
+          title: "WooCommerce E‑commerce Customization",
+          roles: ["wordpress", "digital-marketing"],
+          img: "",
+          summary: "Customized product pages, performance tuning, and technical SEO to improve conversions & Core Web Vitals.",
+          details: `
+            • Schema markup, XML sitemaps, speed optimizations.<br>
+            • A/B tested landing copy; improved conversion rate by 18%.<br>
+            • Payment gateway hardening and automated backups.
+          `,
+          live: "#",
+          code: "#",
+        },
+      ];
+
+      // ---------- Timeline Data ----------
+      const TIMELINE = [
+        { when: "2024 → 2025", title: "Winner – X‑PLORE 24 (Projects Presentation)", where: "National Level Technical Event", notes: "Showcased practical builds and problem solving." },
+        { when: "2024", title: "Certifications", where: "30DaysCoding", notes: "Data Analytics with Python • SQL for Data Science • Power BI Essentials" },
+        { when: "2024 → 2025", title: "Freelance & Academic Projects", where: "Remote", notes: "Portfolio websites and data projects." },
+      ];
+
+      // ---------- DOM Refs ----------
+      const grid = document.getElementById("projectGrid");
+      const filtersEl = document.getElementById("filters");
+      const searchEl = document.getElementById("search");
+      const timelineEl = document.getElementById("timeline");
+
+      // ---------- Render Helpers ----------
+      function labelFor(key){ return ({
+        "data-analyst":"Data Analyst",
+        "digital-marketing":"Digital Marketing",
+        "business-analyst":"Business Analyst",
+        wordpress:"WordPress",
+        "it-support":"IT Support",
+      }[key] || key); }
+
+      function projectCard(p){
+        const roles = p.roles.map(r=>`<span class="tag">${labelFor(r)}</span>`).join("");
+        return `
+          <article class="card project" data-roles="${p.roles.join(',')}">
+            <div class="thumb"></div>
+            <h3>${p.title}</h3>
+            <p class="muted">${p.summary}</p>
+            <div class="tags">${roles}</div>
+            <div class="actions">
+              <button class="btn" data-action="details" data-title="${encodeURIComponent(p.title)}">Details</button>
+              ${p.live ? `<a class="btn" href="${p.live}" target="_blank" rel="noreferrer">Live</a>` : ""}
+              ${p.code ? `<a class="btn" href="${p.code}" target="_blank" rel="noreferrer">Code</a>` : ""}
+            </div>
+          </article>`;
+      }
+
+      function renderProjects(list){ grid.innerHTML = list.map(projectCard).join(""); }
+      function renderTimeline(list){
+        timelineEl.innerHTML = list.map(i => `
+          <div class="item">
+            <div class="left">${i.when}</div>
+            <div class="right"><h4>${i.title}</h4><div class="muted">${i.where}</div><p>${i.notes}</p></div>
+          </div>`).join("");
+      }
+
+      // Initial render
+      renderProjects(PROJECTS);
+      renderTimeline(TIMELINE);
+
+      // ---------- Filtering & Search ----------
+      let activeFilter = "all";
+      filtersEl.addEventListener("click", (e)=>{
+        const btn = e.target.closest('.chip');
+        if(!btn || !btn.dataset.filter) return;
+        [...filtersEl.querySelectorAll('.chip')].forEach(c=>c.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter; applyFilters();
+      });
+      searchEl.addEventListener("input", applyFilters);
+      function applyFilters(){
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = PROJECTS.filter(p=>{
+          const matchesRole = activeFilter === 'all' || p.roles.includes(activeFilter);
+          const matchesText = !q || `${p.title} ${p.summary} ${p.details}`.toLowerCase().includes(q);
+          return matchesRole && matchesText;
+        });
+        renderProjects(filtered);
+      }
+
+      // ---------- Modal Logic ----------
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalClose = document.getElementById('modalClose');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalContent = document.getElementById('modalContent');
+      const modalLive = document.getElementById('modalLive');
+      const modalCode = document.getElementById('modalCode');
+
+      grid.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-action="details"]');
+        if(!btn) return;
+        const title = decodeURIComponent(btn.dataset.title);
+        const proj = PROJECTS.find(p=>p.title === title);
+        if(!proj) return;
+        modalTitle.textContent = proj.title;
+        modalContent.innerHTML = `<p>${proj.details}</p>`;
+        if(proj.live){ modalLive.href = proj.live; modalLive.style.display = 'inline-flex'; } else { modalLive.style.display = 'none'; }
+        if(proj.code){ modalCode.href = proj.code; modalCode.style.display = 'inline-flex'; } else { modalCode.style.display = 'none'; }
+        modalBackdrop.style.display = 'flex';
+        modalBackdrop.setAttribute('aria-hidden','false');
+      });
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e)=>{ if(e.target === modalBackdrop) closeModal(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+      function closeModal(){ modalBackdrop.style.display = 'none'; modalBackdrop.setAttribute('aria-hidden','true'); }
+
+      // ---------- Theme Toggle ----------
+      document.getElementById('themeToggle').addEventListener('click', ()=>{
+        const isLight = html.classList.toggle('light');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      });
+
+      // ---------- Mobile Drawer ----------
+      const menuToggle = document.getElementById('menuToggle');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawer = document.getElementById('drawer');
+      const drawerClose = document.getElementById('drawerClose');
+
+      function openDrawer(){
+        drawerBackdrop.classList.add('open');
+        drawer.classList.add('open');
+        drawerBackdrop.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        menuToggle.setAttribute('aria-expanded','true');
+      }
+      function closeDrawer(){
+        drawerBackdrop.classList.remove('open');
+        drawer.classList.remove('open');
+        drawerBackdrop.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        menuToggle.setAttribute('aria-expanded','false');
+      }
+      menuToggle.addEventListener('click', ()=>{
+        const isOpen = drawerBackdrop.classList.contains('open');
+        isOpen ? closeDrawer() : openDrawer();
+      });
+      drawerClose.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', (e)=>{ if(e.target === drawerBackdrop) closeDrawer(); });
+      document.querySelectorAll('.drawer-link').forEach(a=> a.addEventListener('click', closeDrawer));
+      window.addEventListener('resize', ()=>{ if(window.innerWidth > 880) closeDrawer(); });
+
+      // ---------- Contact Form (mailto) ----------
+      document.getElementById('contactForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const name = encodeURIComponent(fd.get('name'));
+        const email = encodeURIComponent(fd.get('email'));
+        const message = encodeURIComponent(fd.get('message'));
+        const subject = `Portfolio Inquiry from ${name}`;
+        const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
+        window.location.href = `mailto:prajwalnerkar0@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      // ---------- Footer Year ----------
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
